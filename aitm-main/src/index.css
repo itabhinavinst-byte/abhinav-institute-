@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #1A2545;
+  --color-brand-orange: #E1601C;
+  --color-deep-navy: #111B36;
+  --color-off-white: #F8F7F5;
+  --color-deep-ink: #1C1C1A;
+  --color-mid-grey: #6B7080;
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Barlow", sans-serif;
+  --font-label: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Barlow", sans-serif;
+    color: #1C1C1A;
+    background-color: #FFFFFF;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+    font-style: normal;
+    letter-spacing: 0.03em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 800;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    line-height: 0.96;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.04;
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #E1601C;
+    outline-offset: 2px;
+  }
+}
+
+.font-label {
+  font-family: "Inter", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature AITM 45-degree orange diagonal hatch motif (15-24% opacity) */
+.aitm-orange-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(225, 96, 28, 0.22) 0px,
+    rgba(225, 96, 28, 0.22) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+}
+
+.aitm-orange-hatch-subtle {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(225, 96, 28, 0.16) 0px,
+    rgba(225, 96, 28, 0.16) 1.5px,
+    transparent 1.5px,
+    transparent 10px
+  );
+}
+
+/* Marquee animation for partner logos & news ticker */
+@keyframes aitm-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-aitm-marquee {
+  display: flex;
+  width: max-content;
+  animation: aitm-marquee 38s linear infinite;
+}
+
+.animate-aitm-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-aitm-ticker {
+  display: flex;
+  width: max-content;
+  animation: aitm-marquee 30s linear infinite;
+}
+
+.animate-aitm-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle idle wave drift */
+@keyframes aitm-wave-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-18px);
+  }
+}
+
+.animate-wave-slow {
+  animation: aitm-wave-drift 14s ease-in-out infinite;
+}
+
+.animate-wave-slower {
+  animation: aitm-wave-drift 20s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-aitm-marquee,
+  .animate-aitm-ticker,
+  .animate-wave-slow,
+  .animate-wave-slower {
+    animation: none !important;
+  }
+}
+
+/* Editorial rich-text prose styling */
+.aitm-prose p {
+  margin-bottom: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #1C1C1A;
+}
+
+.aitm-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: #1A2545;
+}
+
+.aitm-prose ul {
+  list-style-type: square;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.aitm-prose li {
+  margin-bottom: 0.45rem;
+  color: #1C1C1A;
+}
+
+.aitm-prose strong {
+  font-weight: 500;
+  color: #1A2545;
+}
+
+.aitm-prose a {
+  color: #E1601C;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hide default cursor only when custom cursor active */
+@media (pointer: fine) {
+  body.aitm-custom-cursor-active,
+  body.aitm-custom-cursor-active a,
+  body.aitm-custom-cursor-active button {
+    cursor: none !important;
+  }
+}

@@ -1,0 +1,321 @@
+Build a complete, production-quality, fully dynamic corporate website with a built-in admin panel (CMS) for **Abhinav Institute of Technology & Management (AITM)** — abhinavinst.com.
+
+AITM is a 30-year-old, government-recognised skilling and apprenticeship institution in India (NAPS / NATS empanelled, ISO 9001 certified, NSDC partner, 1,00,000+ lives impacted). The site must feel like a serious national institution: authoritative, evidence-led, modern and premium, never like a startup, coaching class or Canva template.
+
+Follow EVERY rule below exactly.
+
+---
+
+## 1. TECH STACK
+
+- React + TypeScript + Vite, Tailwind CSS, React Router (client-side routes).
+- Framer Motion for animations, lucide-react for icons.
+- **Data layer:** build one `contentStore` service that every page reads from. Use **Firebase (Firestore for content, Firebase Storage for images and PDFs)** so changes made in the admin panel appear for ALL visitors immediately. Put the Firebase config in one `firebaseConfig.ts` file with clear placeholder values and a comment explaining where to paste the keys.
+- If Firebase keys are not filled in yet, fall back automatically to `localStorage` (images stored as compressed base64), so the site and admin still work in preview.
+- Seed the store on first load with the default content defined in section 7, so the site is never empty.
+- No hard-coded text or images anywhere in page components. Every heading, paragraph, stat, button label, link, image, document, partner logo and contact detail comes from the store and is editable in the admin.
+
+---
+
+## 2. BRAND GUIDELINES (MANDATORY — AITM Brand Guidelines v2.1, 2026)
+
+### Colours (use only these, no gradients, no teal, no gold)
+| Token | HEX | Use |
+|---|---|---|
+| White | #FFFFFF | Dominant background for ALL body sections |
+| Brand Navy | #1A2545 | Headings, header, primary text, feature panels |
+| Brand Orange | #E1601C | Accents, buttons, motifs, key numbers |
+| Deep Navy | #111B36 | Hero overlays, footer, chapter/cover panels |
+| Off-White | #F8F7F5 | Cards and inset panels |
+| Deep Ink | #1C1C1A | Body text only |
+| Mid Grey | #6B7080 | Captions, supporting text |
+
+Approved combinations only: white bg + navy text (default), white bg + orange text (headlines/callouts), navy bg + white text, navy bg + orange text, orange bg + white text (small accent panels only), off-white bg + navy text (cards). Navy and orange are accents, never dominant body backgrounds.
+
+### Typography (Google Fonts)
+- **Display / headlines:** Barlow Condensed — ExtraBold 800 for H1, Bold 700 for H2, SemiBold 600 for H3. ALL CAPS, letter-spacing 0.5–1px, never italic.
+- **Body:** Barlow — Light 300 for paragraphs, Regular 400 for UI, Medium 500 for emphasis. Sentence case, line-height 1.7.
+- **Labels / tags / micro-copy:** Inter Medium 500 / SemiBold 600, ALL CAPS, letter-spacing 3–4px (e.g. "ISO 9001 CERTIFIED · NSDC PARTNER · 30 YEARS · 1,00,000+ LIVES"). Never for headlines.
+- **FORBIDDEN fonts:** Poppins, Montserrat, Raleway, Open Sans, Lato, any script font, any default template font.
+- Responsive scale: H1 clamp(2.75rem, 6vw, 5.5rem); H2 clamp(2rem, 4vw, 3rem); H3 1.4rem.
+
+### Buttons
+- Primary: orange fill (#E1601C), white Barlow Medium text, uppercase, **border-radius 0–4px only. No pill buttons. No gradients.**
+- Secondary: navy outline or white outline on dark.
+- Hover: darken orange slightly, 2px lift, arrow icon slides right.
+
+### Logo
+- Use the uploaded clean logo file (WITHOUT the ISO line). Never redraw, recolour, stretch, rotate or add shadow/glow/outline.
+- Minimum width 120px on desktop. Keep clear space around it. Use the white (reversed) version on navy; the normal version on white or off-white. Never place the logo directly on a busy photo.
+- Logo (normal + reversed) must be uploadable from the admin panel. Until uploaded, show a clean text wordmark "AITM" in Barlow Condensed 800 navy with a small orange bar.
+
+### Graphic motifs (signature AITM design system)
+1. **Wave / fluid curve** — layered sinusoidal SVG waves, navy (larger, primary) + orange (smaller, secondary) on white. Use in the **Home hero** and wide banners.
+2. **Diagonal slash** — bold diagonal geometric split: navy triangle in one corner, orange in the opposite corner, on white. Use for page banners of inner pages and CTA panels. Always diagonal, never horizontal/vertical splits.
+3. **Orange diagonal stripe / hatch** — 45° orange lines, consistent spacing, 15–30% opacity, only in small transition zones. Never a full-page background, never behind dense text.
+Rule: each section uses only ONE motif as its hero. Never all three together.
+
+### Brand voice (applies to all default copy and placeholder text)
+- Lead with proof (numbers, years, names). Short sentences (max 18 words). Headlines 8 words or fewer.
+- **No exclamation marks anywhere.** Active voice.
+- Banned words: synergy, holistic, innovative, transformative, cutting-edge, world-class.
+
+### Photography
+- Only real AITM photos uploaded by the admin (training, factory floor, MoU signings, candidates, CSR events).
+- **Never use AI-generated images, Western stock photos or staged "happy team" stock images.** Where no photo is uploaded yet, show an elegant branded placeholder block (off-white with a faint orange hatch corner and the text "UPLOAD PHOTO FROM ADMIN") — not a stock image.
+
+---
+
+## 3. SITE STRUCTURE — 7 PUBLIC PAGES
+
+Routes: `/` Home, `/about`, `/apprenticeship`, `/skill-development`, `/csr`, `/gallery`, `/contact`. Plus `/admin`, `/news/:slug`, `/programs/:slug`, and a styled 404 page.
+
+### Global header (sticky)
+- Thin top bar (Deep Navy): phone, email, "NAPS & NATS EMPANELLED · ISO 9001" label, social icons — all editable.
+- Main bar (white): logo left; nav links centre; orange "ENQUIRE NOW" button right.
+- On scroll: header shrinks, gets a subtle shadow; active link has an orange underline that animates in.
+- Mobile: hamburger opens a full-screen navy menu with staggered link animation, contact buttons (Call, WhatsApp) at bottom.
+- Nav items, order and labels are editable in admin.
+
+### Global footer (Deep Navy)
+- Logo (reversed), primary tagline, short about text; quick links; programs; contact details; social links; downloadable documents list; copyright line. All editable.
+- Floating WhatsApp button and a "back to top" button (orange square, 4px radius).
+
+### Global "NEWS / LATEST PROGRAM" ticker
+- A slim announcement bar under the header showing the latest headlines (e.g. "New NAPS batch opens — apply now"), auto-scrolling, pausable on hover, each item clickable to its detail page. Managed from admin (add / edit / delete / reorder / show-hide / set expiry date).
+
+---
+
+### PAGE 1 — HOME (`/`)
+Section order:
+1. **Hero** — wave motif on white; label line (Inter caps); H1 split colour navy/orange using the primary tagline "THREE DECADES OF EMPOWERING INDIA WITH SKILLS, EDUCATION AND EMPLOYMENT."; one-line description; 2 buttons (Explore Apprenticeship / Contact Us); real photo or admin-managed image slider on the right with a diagonal mask; **animated stats strip** in the hero (e.g. 30 YEARS · 1,00,000+ LIVES · partner companies · states) with count-up animation.
+2. **Trust strip** — certification and government logos (NAPS, NATS, NSDC, ISO 9001, Skill India, MSDE, etc. — admin uploads logos).
+3. **About snapshot** — image + text + "Read more" to /about.
+4. **What we do** — cards for Apprenticeship, Skill Development, CSR, Integrated Education; each card links to its page; hover tilt + orange bar grows.
+5. **Latest programs & news** — card grid (image, date, category tag, headline, short text, "Read more") pulled from the News/Programs collection; newest first; "View all" link.
+6. **Industry partners** — infinite auto-scrolling logo marquee (greyscale → colour on hover), pause on hover.
+7. **Why AITM** — 4–6 proof points with numbers.
+8. **Testimonials / success stories** — slider (photo, name, company, quote).
+9. **Documents & certificates** — quick download tiles.
+10. **CTA band** — diagonal slash motif, headline "WE DON'T PROMISE FUTURES. WE BUILD THEM.", Enquire button.
+
+### PAGE 2 — ABOUT US (`/about`)
+Page banner (diagonal slash) → Who we are (intro text + image) → Mission & Vision (two cards) → Core values (INTEGRITY · EMPOWERMENT · EXCELLENCE · PARTNERSHIP · IMPACT) → Brand positioning statement → 30-year journey **timeline** (milestones animate in on scroll; admin can add/edit year, title, text, image) → Leadership team (photo, name, designation, short bio; admin managed) → Certifications & recognitions (logos + downloadable certificates) → CTA.
+
+### PAGE 3 — APPRENTICESHIP (`/apprenticeship`)
+Banner → Introduction → Schemes section with tabs: **NAPS** (National Apprenticeship Promotion Scheme), **NATS** (National Apprenticeship Training Scheme), **Learn & Earn** — each with overview, eligibility, benefits for candidates, benefits for employers, stipend info, duration (all editable) → How it works (step process with animated connecting line) → For employers (benefits + "Partner with us" form CTA) → For candidates (eligibility + "Apply now") → Partner companies grid → Downloads (NAPS Empanelment Letter, NATS Empanelment Letter, Learn & Earn GR) → FAQ accordion → CTA.
+
+### PAGE 4 — SKILL DEVELOPMENT (`/skill-development`)
+Banner → Intro → **Programs / courses grid** (each card: image, name, sector, duration, eligibility, certification, "View details" → `/programs/:slug` detail page with full description, image gallery, syllabus/modules list, outcomes, enquiry form) → Government schemes supported → Training infrastructure (photo grid) → Training partner certificate & DIC recommendation letter downloads → Placement outcomes (stats) → CTA.
+
+### PAGE 5 — CSR (`/csr`)
+Banner → CSR philosophy intro → Initiatives / projects cards (image, title, location, date, beneficiaries count, description, "View details" with full detail + photo gallery) → Impact stats (count-up) → Partner organisations logos → CSR photo gallery (filtered from main gallery by category "CSR") → "Partner with us for CSR" CTA + form.
+
+### PAGE 6 — GALLERY (`/gallery`)
+Banner → Category filter tabs (All, Training, Apprenticeship, CSR, Events, MoU & Partnerships, Campus — categories editable in admin) with animated filtering → **Masonry grid** with lazy loading, hover zoom + caption overlay → Click opens a **lightbox** (full-screen, next/prev arrows, swipe on mobile, keyboard arrows, caption, event name, date, image counter) → Optional album view (album cover → album photos) → "Load more" pagination.
+
+### PAGE 7 — CONTACT (`/contact`)
+Banner → Head office card + regional branch cards (address, phone, email, hours, "Get directions" button) → **Contact / enquiry form**: Full Name, Mobile Number, Email, City, Enquiry Type (Apprenticeship / Skill Development / CSR / Corporate Partnership / Other), Message, consent checkbox — validation, success toast, submissions saved to the store and visible in the admin "Enquiries" inbox (with export to CSV) → Embedded Google Map (map embed URL editable per office) → Downloadable brochure → Social links.
+
+---
+
+## 4. ADMIN PANEL (`/admin`)
+
+### Access
+- Visiting `/admin` shows a premium full-screen lock screen (navy background, AITM logo, diagonal slash motif) with a numeric PIN input (8 boxes, auto-advance, masked, numeric keypad on mobile).
+- The access code is **36783678**. Correct code → open the admin dashboard. Wrong code → shake animation + "Incorrect code" message; lock for 30 seconds after 5 wrong attempts.
+- Keep the session in `sessionStorage` (auto-logout after 60 minutes of inactivity), plus a Logout button.
+- Do not show any link to /admin anywhere on the public site.
+- In settings, allow changing the access code (store a SHA-256 hash, not plain text). Add a code comment noting that for real security this should later move to Firebase Authentication + Firestore security rules.
+
+### Admin layout
+Left sidebar (navy) + top bar with "View live site" button + main area (white/off-white cards). Fully responsive, usable on mobile.
+
+### Admin sections (every one with Add / Edit / Delete / Reorder via drag-and-drop / Show-Hide toggle)
+1. **Dashboard** — counts (pages, programs, news, gallery images, new enquiries), recent activity, quick actions.
+2. **Site settings** — site name, logos (normal + reversed), favicon, tagline, top bar info, social links, WhatsApp number, footer text, SEO defaults, access code change.
+3. **Pages editor** — pick any of the 7 pages → see its sections in order → edit every field of each section (label, heading, sub-heading, paragraph(s), bullet lists, buttons with label + link, images, background choice from approved options, motif choice), reorder sections, hide/show sections, add a new section from templates (Text + Image, Cards grid, Stats strip, Image gallery, FAQ, CTA band, Logo strip, Timeline, Testimonials). Per page SEO: meta title, meta description, OG image.
+4. **News & Latest Programs** — title, slug (auto), category (News / New Program / Batch Open / Event / Achievement), date, cover image, multiple extra images, short summary, full content (rich text editor: headings, bold, lists, links, inline images), "Show in ticker" toggle, "Featured on Home" toggle, expiry date, published/draft.
+5. **Programs / Courses** — name, sector, duration, eligibility, certification, fee/stipend, cover image, gallery images, description (rich text), modules list, outcomes, linked scheme.
+6. **Gallery manager** — **multi-image drag-and-drop upload** with progress bars, automatic client-side compression/resize (max 1920px, WebP), set category, album, caption, event name, date for each image or for a batch, bulk select → bulk delete / move category, reorder by drag, manage categories and albums.
+7. **Partners & logos** — name, logo, website link, type (Industry partner / Government / Certification / CSR partner).
+8. **Testimonials**, **Team / Leadership**, **Timeline milestones**, **Stats** (label, number, suffix like "+", icon).
+9. **Documents & certificates** — upload PDF/image, title, category, description, thumbnail; seeded titles: AITM Brochure, NAPS Empanelment Letter, NATS Empanelment Letter, Learn & Earn GR, DIC Recommendation Letter, Training Partner Certificate. Public site shows them with View (in-page PDF viewer modal) and Download buttons.
+10. **Offices** — head office + branches (name, address, phones, emails, hours, map embed URL).
+11. **Enquiries inbox** — list of form submissions, filter by type/date, mark read, delete, export CSV.
+12. **Backup** — export all content as JSON, import JSON, reset to defaults (with confirmation).
+
+### Admin UX rules
+- Every image field: upload from device, preview, replace, remove, alt-text field (required, for accessibility/SEO).
+- Live preview: a "Preview" panel/button shows the section as it will look on the site.
+- Autosave draft + explicit "Save & Publish" button; toast notifications ("Saved", "Published"); confirm dialog before any delete; undo for the last delete.
+- After Save, the public site updates instantly (Firestore realtime listeners; localStorage fallback re-renders via a store subscription).
+
+---
+
+## 5. MOUSE EFFECTS & ANIMATION (premium, subtle, on-brand)
+
+- **Custom cursor (desktop only):** small orange dot + larger navy ring that follows with smooth lag (lerp). Ring grows and turns orange-outlined over links/buttons; shows "VIEW" text over gallery images and "DRAG" over sliders. Hide on touch devices and when `prefers-reduced-motion` is set.
+- **Magnetic buttons:** primary CTAs gently pull toward the cursor within ~40px.
+- **Card hover:** subtle 3D tilt (max 6°) with a soft light sheen following the cursor; orange top-border grows from left.
+- **Hero:** wave layers move with slight mouse parallax and a slow idle wave animation.
+- **Spotlight effect** on dark navy sections: a soft radial light follows the cursor.
+- **Image hover:** slow zoom (1.06) with navy overlay and caption slide-up.
+- **Scroll animations:** fade-up / reveal-from-diagonal for sections (Framer Motion `whileInView`, once), count-up for stats, timeline line draws on scroll, header shrink, thin orange scroll-progress bar at the very top.
+- **Page transitions:** short diagonal navy wipe between routes.
+- **Loader:** first-load splash with the AITM logo and an orange line filling (max ~1s).
+- Keep animations 200–600ms, ease-out; respect `prefers-reduced-motion` (disable heavy motion).
+
+---
+
+## 6. QUALITY REQUIREMENTS
+
+- **Responsive:** mobile-first, perfect at 360px, 768px, 1024px, 1440px+. Tap targets ≥ 44px. No horizontal scroll.
+- **Performance:** lazy-load images and routes, WebP, `loading="lazy"`, skeleton loaders while data loads, aim Lighthouse 90+.
+- **SEO:** per-page meta title/description/OG tags from admin, semantic HTML (header/nav/main/section/footer), one H1 per page, JSON-LD `EducationalOrganization` schema with address/phone from the store, clean URLs, sitemap list of routes.
+- **Accessibility:** WCAG AA contrast with the brand palette, alt text on all images, keyboard navigable menus/lightbox/forms, visible focus rings (orange), aria-labels, form error messages.
+- Clean, well-organised code: `/components`, `/pages`, `/admin`, `/store`, `/types`, typed content schemas, reusable section components rendered from data (a `SectionRenderer` that maps section type → component).
+
+---
+
+## 7. DEFAULT SEED CONTENT — REAL AITM CONTENT (extracted from the live site abhinavinst.com, Nov 2026)
+
+Seed the store with ALL of the content below. Keep the original English wording exactly, with only one change: remove exclamation marks (brand rule). **Do not invent facts, numbers, partner names, addresses or dates.** Every item stays editable in the admin. Image and PDF URLs below are the live originals: use them as the seed `src`/`url` values. (The admin can later re-upload them into Firebase Storage, because these hashed file names may change if the old site is redeployed.)
+
+Base URL for assets: `https://www.abhinavinst.com/assets/`
+
+### 7.1 Global
+- **Organisation name:** ABHINAV INSTITUTE OF TECHNOLOGY & MANAGEMENT (short: AITM)
+- **Logo:** `https://www.abhinavinst.com/assets/AITM_Logo-Qm2wfBNr.png` (alt "AITM Logo"). Note: the old site shows "(ISO 9001-2008 Certified)" under the name, and the brand guidelines say to use the clean logo without the ISO line. Seed this text as an admin-editable "logo sub-line" field that is **hidden by default**.
+- **Meta description:** Empowering India's Workforce with Skills, Integrated Education and Apprenticeship.
+- **Primary tagline (brand guidelines):** THREE DECADES OF EMPOWERING INDIA WITH SKILLS, EDUCATION AND EMPLOYMENT.
+- **Secondary line (old site):** Building Skills, Building Futures
+- **Nav (old labels):** Home · About Us · Apprenticeship · Skill Development · CSR Projects · Events & Gallery · Contact Us
+- **Footer about text:** A Government recognized organization dedicated to skill development, apprenticeship training, and employment solutions across India.
+- **Footer quick links:** About Us, Apprenticeship, Gallery, Contact, NAPS (`/apprenticeship#naps`), NATS (`/apprenticeship#nats`), Learn & Earn (`/apprenticeship#learn-earn`)
+- **Footer badges:** GOVERNMENT VERIFIED · ISO 9001 CERTIFIED · PAN-INDIA NETWORK
+- **Copyright:** © 2026 Abhinav Institute of Technology & Management. All rights reserved. Links: Privacy Policy (`/privacy`), Terms of Service (`/terms`). Create simple editable pages for both.
+- **Social:** Facebook `https://www.facebook.com/AITM.Official` · LinkedIn `https://www.linkedin.com/company/abhinavinstituteoftechnologyandmanagement/` · Instagram `https://www.instagram.com/aitm_thane`
+- **Phone:** 022 49690327 · **Email:** aitm.connect@abhinavinst.com · **Hours:** Monday - Saturday: 9:30 AM - 6:30 PM
+
+### 7.2 Brand-approved copy (from AITM Brand Guidelines v2.1). Use it for the hero, CTA bands and the About page.
+- Anchor lines: "THREE DECADES. ONE MISSION." · "EMPOWERING SKILLS. BUILDING CAREERS. TRANSFORMING LIVES." · "SKILL IS THE MOST DEMOCRATIC GIFT WE CAN GIVE." · "WE DON'T JUST HIRE PEOPLE. WE INVEST IN THEM." · "OUR MISSION HAS NEVER CHANGED. EMPOWERING INDIVIDUALS. STRENGTHENING INDIA."
+- Core values: Integrity · Empowerment · Excellence · Partnership · Impact
+- Positioning: For Indian enterprises and individuals seeking skilled talent and verified career pathways, AITM is the institution with thirty years of proven, government-recognised delivery — because real empowerment is built on evidence, not promises.
+- CEO: Vikram Shetty, CEO — AITM & The Mentor.
+
+### 7.3 HOME page content
+**Hero slider (4 slides, autoplay, each slide has its own image, subtitle, description and CTA):**
+1. Title "AITM – NATS" · Subtitle "National Apprenticeship Training Scheme" · Description: "The National Apprenticeship Training Scheme (NATS) in India is a one-year program that equips graduates from any stream with practical skills and industry-relevant experience in their respective fields. Apprentices receive hands-on training at the workplace under the guidance of the employing organization. During the apprenticeship period, apprentices are paid a stipend of up to 4500/- is compensated by the Government of India, subject to applicable conditions" · CTA "Know More" → /apprenticeship · Image `hero-2-D7BbxkyG.webp`
+2. Title "AITM – NAPS" · Subtitle "National Apprenticeship Promotion Scheme" · Description: "To promote apprenticeship in India, the Government launched the National Apprenticeship Promotion Scheme (NAPS) in August 2016. The scheme provides financial support to establishments that engage apprentices under approved apprenticeship programs." · CTA "Know More" → /apprenticeship · Image `hero-4-BtDskFXT.webp`
+3. Title "AITM – Learn & Earn" · Subtitle "Government of Maharashtra Initiative" · Description: "The Learn & Earn Scheme is a skill and employment development initiative by the Government of Maharashtra, introduced under GR No. 2017/(188/17) VC-3. It is a collaborative program between YCMOU (Yashwantrao Chavan Maharashtra Open University) and AITM (Abhinav Institute of Technology & Management, Thane), aimed at developing a skilled workforce across various trades and industries." · CTA "Start Learning" → /apprenticeship · Image `hero-5-3BERLB5p.jpg`
+4. Title "About AITM" · Subtitle "Government Recognized Training Institute" · Description: "Abhinav Institute of Technology and Management (AITM) is a government-recognized institute providing on-the-job training to youth across Maharashtra, as per GR No. 2017 / (188/17) / VC-3." · CTA "About Us" → /about · Image `hero-6-EwhBEbn8.png`
+(Extra unused hero image on the old site: `hero-1-DOty2_jF.png`. Put it in the media library.)
+
+**Stats strip (count-up):** 500+ Corporate Clients · 1,50,000+ Trained Candidates · 100+ MoUs Signed · 200+ Events Conducted
+
+**About snapshot:** Label "About Us" · Heading "Abhinav Institute of Technology & Management" · Text "AITM is a leading skill development organization committed to bridging the gap between industry requirements and available talent. We work closely with government bodies and corporate partners to deliver quality training and placement." · Highlights: Government Recognized Training Partner · Pan-India Presence in 15+ States · ISO 9001:2015 Certified Organization · NSDC & Sector Skill Council Affiliated · Button "Learn More About AITM" → /about
+
+**Our Partners (logo marquee). Seed all 20, alt = name, image = base URL + file:**
+TotalEnergies `TotalEnergies_logo.svg-B3hrLIo4.png` · Bajaj Auto `bajaj-Dw1FqQzE.png` · Godrej Agrovet `godrej-DGX0vuWX.png` · JW Marriott `jwt_marriott-DYd7nCgA.png` · Hyatt Hotels (logo is embedded inline on the old site; leave as upload placeholder) · TajSats `tajsats-BBoPZmdm.png` · Orchid Pharma `orchid-wNJRkiaq.png` · NAPS `naps-B99x56xE.png` · NATS `nats-Dh-Plxbw.png` · YCMOU `ycmou-DEWSpAoE.png` · EOS Globe `eosglobe-logo-UYhm3cih.png` · Call2Connect `call2connect-49p84hI6.png` · Arrise `arrise-s57sZYuK.png` · JLW Elex `jlwelex-Du0zwUhC.png` · MSL `msl-CRHfAaIR.png` · BPOC `bpoc-DhcF-K9-.png` · HK `hk-BA2DfUfl.png` · Skill India · PMKVY · Make in India (last three: upload placeholders; they are typed as government/scheme logos)
+
+**Upcoming Events & Job Fairs** (heading + text "Join our training sessions, workshops, and mega job fairs across India to boost your career prospects"). Seed these as News/Events items (they are dated 2024, so seed them as past events and flag them in admin as "needs update"):
+- JOB FAIR · Mega Job Fair 2024 · "Over 50 companies participating with 1000+ job openings" · March 15, 2024 · Pune, Maharashtra
+- WORKSHOP · NAPS Awareness Camp · "Information session on apprenticeship benefits and registration" · March 20, 2024 · Ahmedabad, Gujarat
+- JOB FAIR · Manufacturing Sector Job Fair · March 25, 2024 · AITM Training Center, Pune · 35+ Companies · 500+ Openings · Sectors: Manufacturing, Automobile, Engineering
+
+**FAQs** (heading "Frequently Asked Questions", text "Find answers to common questions about our skill development programs, certification, and placement services"):
+1. [Work Integrated Degree Programs] What is NAPS and who can apply? — NAPS (National Apprenticeship Promotion Scheme) was launched in August 2016 to promote apprenticeship and provide financial support. Candidates aged 14+ who passed 5th standard can apply.
+2. [For Employers] How can my company register for apprenticeship programs? — Companies can register on the official apprenticeship portal. AITM assists with the complete registration process, compliance, and candidate sourcing. Apply via our unified form for Employers.
+3. [Training] What training programs does AITM offer? — We offer training in Manufacturing, IT/ITES, Healthcare, Construction, Logistics, Retail, and more. Programs include PMKVY, RAMP, AI Training and others under our Skill Development Programs.
+4. [Placements] Is there any placement assistance after training? — Yes, AITM provides 100% placement assistance. Our strong industry network ensures candidates get opportunities matching their skills and preferences.
+Button "View All FAQs" → /faqs (create a full FAQ page from the same collection).
+
+**CTA band:** "Ready to Transform Your Career?" / "Level up with our government-backed skill programs. Get world-class training, industry certification, and placement support" · Buttons "Apply Now" → /apply (create an Apply page with the enquiry form) and "Call Us" → tel:02249690327. (Brand voice bans "world-class": keep the original text as seed but show an admin hint suggesting a brand-approved line.)
+
+### 7.4 ABOUT page content
+- Heading: Abhinav Institute of Technology & Management
+- Para 1: AITM is a leading skill development organization committed to bridging the gap between industry requirements and available talent. We work closely with government bodies and corporate partners to deliver quality training and placement.
+- Para 2: Established with a vision to bridge the skill gap in India, AITM has grown to become one of the leading skill development organizations in the country. We work closely with government bodies, industry partners, and educational institutions to create pathways for youth employment and career growth.
+- Highlights: Government Recognized Training Partner · Pan-India Presence in 15+ States · ISO 9001:2015 Certified Organization · NSDC & Sector Skill Council Affiliated
+- **Our Vision:** To be the most trusted partner in skill development, creating a skilled workforce that meets global standards.
+- **Our Mission:** To provide quality skill training, apprenticeship programs, and employment solutions that transform lives and contribute to nation building.
+- **Industry Focus — "Industry Verticals We Serve"** ("Training and placement services across diverse industry sectors"). Use an icon card for each: Manufacturing 15,000+ trained (Factory) · IT/ITES 8,000+ (Monitor) · Tourism & Hospitality 12,000+ (Hotel) · Healthcare 5,000+ (Heart) · Telecom 4,000+ (Phone) · BFSI 6,500+ (Banknote) · Retail 7,000+ (ShoppingBag) · Automobile 5,500+ (Car) · Agriculture 8,000+ (Sprout) · Construction 6,000+ (Building) · Food & Food Processing 4,500+ (Utensils) · Gems & Jewellery 3,000+ (Gem)
+- **PAN-INDIA PRESENCE — "Our Reach Across India"**: interactive India map with state markers. Total 29,300+ candidates trained across India. Maharashtra: 4 Regional Centers, 15,500 candidates (Mumbai, Pune, Nagpur, Thane). Gujarat: 3 Regional Centers, 8,200 (Ahmedabad, Surat, Vadodara). Delhi NCR: 3 Regional Centers, 5,600 (New Delhi, Gurgaon, Noida).
+- CTA: "Partner with AITM" / "Whether you're looking for skilled manpower or seeking career opportunities, we're here to help." / Button "Contact Us Today" → /contact
+- Brand sections to add (from the guidelines): Mission/Vision of the brand book as an alternate option in admin, Core Values, Positioning statement, CEO card (Vikram Shetty), Timeline (empty, admin fills it), Leadership (admin fills it).
+
+### 7.5 APPRENTICESHIP page content
+- Heading: Our Apprenticeship Program — "Discover the right pathway for your career growth through our diverse programs."
+- **Learn & Earn** (anchor `#learn-earn`, logo `ycmou-DEWSpAoE.png`): Under GR No 2017 188 17 VC 3 in collaboration with YCMOU and AITM for skill and employment development. Points: Earn while learning · Flexible schedules · Skill certification
+- **National Apprenticeship Promotion Scheme — NAPS** (anchor `#naps`, logo `naps-B99x56xE.png`): Launched in August 2016 to promote apprenticeship and provide financial support to establishments. Points: Stipend support from Government · Industry-recognized certification · Direct employment pathway
+- **National Apprenticeship Training Scheme — NATS** (anchor `#nats`, logo `nats-Dh-Plxbw.png`): One year practical training program for graduates. Stipend up to ₹4,500 supported by Government of India. Points: For graduates & diploma holders · 1-year training period · Board of Apprenticeship & Training Certification
+- **Work Integrated Degree Program**: Combine higher education with employment opportunities. Earn a degree while gaining practical industry experience. Points: BVoc & DVoc certification · Earn while learning · Academic progression
+- **Benefits of Apprenticeship Programs** — "Empowering youth through NAPS, NATS, and Learn & Earn with incredible benefits:" Exemption from statutory compliances during apprenticeship tenure · Government certification on completion · Certification from Board of Apprenticeship and Training · Earn while learning · Diploma in Essential Skill one year · Diploma in Business or Industrial Skill one year · Reduces recruitment cost
+- Use the hero slide descriptions from 7.3 as each scheme's longer "overview" text on its detail tab.
+- Downloads on this page: NAPS Empanelment Letter, NATS Empanelment Letter, Learn and Earn GR.
+
+### 7.6 SKILL DEVELOPMENT page content
+**Skill Development Projects.** Show them as an interactive list/accordion with a detail panel, and make each one a Program item with its own detail page:
+1. **PMKVY:** Pradhan Mantri Kaushal Vikas Yojana is a Government of India initiative launched in 2015 to provide free, industry-relevant skill training to youth. Implemented by the National Skill Development Corporation, it aims to boost employability through short-term training and certification of prior skills.
+2. **PMKUYA:** Pramod Mahajan Kaushalya Va Udyojakta Vikas Abhiyan is a skill development initiative launched by the Maharashtra State Skill Development Society to provide free skill training to the youth of Maharashtra.
+3. **RAMP:** Raising and Accelerating MSME Performance Program in Chhattisgarh is a World Bank-supported Central Sector Scheme designed to strengthen the competitiveness of Micro, Small, and Medium Enterprises (MSMEs). Implemented by Chhattisgarh State Skill Development Authority in Raipur, it focuses on improving market access, technology adoption, and access to credit.
+4. **PM-DAKSH Jail Inmates Training:** PM-DAKSH Yojana is a special initiative of the Ministry of Social Justice and Empowerment aimed at providing skill development, upskilling, and entrepreneurship training to jail inmates. It seeks to improve employability, enable economic rehabilitation, and support their reintegration into society after release.
+5. **SHABRI:** Shabri Adivasi Vitta Va Vikas Mahamandal, under the Tribal Development Department of the Government of Maharashtra, provides free residential skill training to tribal youth to improve their employability and entrepreneurship opportunities.
+6. **AI training for School Teachers:** AI training for school teachers enables educators to use tools like ChatGPT and Microsoft Copilot for personalized learning, lesson planning, and automated assessments, while focusing on prompt engineering, ethical use, and improving student engagement.
+
+**Training Centres:** "We operate multiple state-of-the-art training centres across India to ensure accessibility for every candidate." Points: Modern classrooms equipped with digital learning tools. · Practical labs for mechanical, IT, and retail sectors. · Accommodations for residential programs like SHABRI. · Dedicated placement cells in every major centre.
+Downloads on this page: Training Partner Certificate, DIC Recommendation Letter.
+
+### 7.7 CSR page content
+Heading: CSR & Skill Development Initiatives — "We are committed to inclusive growth through diverse community projects and empowerment programs."
+1. **Hospitality Training Project:** In collaboration with the Tourism and Hospitality Sector Skill Council, providing dedicated training and apprenticeship to over 500 beneficiaries in top-tier hotels.
+2. **Road Safety Awareness:** Spreading vital education and awareness across major districts to ensure safer roads, aiming to reduce accidents through responsible driving campaigns.
+3. **Training for Construction Workers:** On-site vocational training targeting unorganized construction laborers, upgrading their skills to improve livelihood, safety, and wage prospects.
+4. **Disaster Management Training for School Students:** Equipping students with essential knowledge and practical skills to respond effectively during emergencies, including natural disasters and accidents.
+5. **Financial Literacy for Women:** Empowering women with practical financial knowledge, including budgeting, saving, and responsible borrowing to enhance economic security.
+6. **Safety & Hygiene for Women:** Creating awareness about personal safety, health, and hygiene practices focusing on preventive care and sanitation for a healthier lifestyle.
+(The old site has no CSR photos, dates, locations or partner organisations. Leave those fields empty and editable. Do not invent any.)
+
+### 7.8 GALLERY page content
+- Two tabs: **Events** (the events from 7.3) and **Gallery**.
+- Gallery intro: "Explore our training sessions, events, and partnerships in action"
+- Filters: All · Training · Events · Partnerships
+- Seed these 40 photos (base URL + file name). The old site gave them no real captions, so set the caption to "" and let the admin fill it in. Use the old category rotation as the default (Training, Events, Partnerships, repeating):
+`1-DjaVhYVz.jpeg, 11-npwTXWaz.jpeg, 12-BWrSTejO.jpeg, 14-DVVoiVas.jpeg, 15-DugeXW8N.jpeg, 16-BGEJMYYA.jpeg, 17-C8Qcm7ow.jpeg, 18-D4PnPVyD.jpeg, 19-DI4IDRbz.jpeg, 2-Caw6jjhA.jpeg, 20-CyLtS7VU.jpeg, 21-DAq_1uJo.jpeg, 22-CuRVSaNt.jpeg, 24-nMOkt0rA.jpeg, 26-DFYxLcvr.jpeg, 27-B90GzoK_.jpeg, 28-DCAqj431.jpeg, 29-C_l3Z6kk.jpeg, 3-mBbExWVP.jpeg, 30-CtYFNkra.jpeg, 31-DwDeK7ke.jpeg, 32-BTlR04p0.jpeg, 33-fccGATfm.jpeg, 34-DUQDzl0K.jpeg, 35-BEHKhU32.jpeg, 36-Bv_OzzGp.jpeg, 37-DkbYGM-f.jpeg, 38-DkJwX5Le.jpeg, 39-BpcxyqnX.jpeg, 4-D8GV19SK.jpeg, 40-Bimc6R1D.jpeg, 41-Cwppjw8V.jpeg, 42-DOEEntd4.jpeg, 43-CcXHNULl.jpeg, 44-B07GDFKG.jpeg, 45-GLfuX2H9.jpeg, 6-T_lxy2DV.jpeg, 7-C_0yaRNt.jpeg, 8-BtoPxylA.jpeg, 9-CARTyzOs.jpeg`
+
+### 7.9 CONTACT page content
+- Heading: Contact Us — "Get in touch with our team for any inquiries or assistance"
+- **Form fields (keep these names):** full_name "Full Name" (placeholder "Sameer Patil") · email "Email Address" (placeholder "sameer.patil@example.com") · mobile_number "Mobile Number" (placeholder "9*********") · subject "Subject" (placeholder "General Inquiry") · message "Message" (placeholder "How can we help you?") · Button "Send Message". Also add an Enquiry Type dropdown (Apprenticeship / Skill Development / CSR / Corporate Partnership / Other).
+- **Our Locations:**
+  - HEAD OFFICE: THANE — Premises 1, Manjula Arcade, 3rd Floor, Gopal Krishna Gokhale Marg, near Cosmos Bank, Naupada, Thane West, Maharashtra 400602 — GPS `https://maps.app.goo.gl/wUrNYcMXc9HbBnAt9`
+  - Regional Branches (3), shown in an expandable "View Regional Branches (3)" panel:
+    - Sambhaji Nagar — RL 58, Bajarang Nagar, Mahavir Chowk, Waluj MIDC, Chhatrapati Sambhajinagar — GPS `https://maps.app.goo.gl/B9MEc31QyQ9tPuQu9`
+    - Nagpur — 3rd Floor, R.L. Corporate Space, Mate Square, Kotwal Nagar, Pratap Nagar, Nagpur, Maharashtra 440022 — GPS `https://maps.app.goo.gl/6EGpvfRRWfD7KY799`
+    - Nashik — Tukdi district Nashik, Sub Tukdi Nashik MIDC, Shivara, 79/78, Ground floor, M & M Company — GPS `https://maps.app.goo.gl/FTsHxKtQpBf9Bc3e9`
+- Phone 022 49690327 · Email aitm.connect@abhinavinst.com · Business Hours: Monday - Saturday: 9:30 AM - 6:30 PM
+- Map embed: Google Maps embed for "Manjula Arcade, Thane West" (admin can paste an embed URL for each office).
+
+### 7.10 Documents ("Resources — Downloads & Documents — Access important documents, GRs, and resources")
+| Title | Type / size | URL |
+|---|---|---|
+| AITM Brochure | PDF • 5.7 MB | https://www.abhinavinst.com/assets/AITM%20Brochure_merged-Cz_qHsY3.pdf |
+| NAPS Empanelment Letter | PDF • 420 KB | https://www.abhinavinst.com/assets/NAPS%20authorization%20Letter%20(New%2031.12.2021)-DjYdtlmY.pdf |
+| NATS Empanelment Letter | PDF • 145 KB | https://www.abhinavinst.com/assets/13.%20NATS%20Approval%20Letter%20for%20TPA%20-%20Western%20Region-2UOLC5ln.pdf |
+| Learn and Earn GR | PDF • 55 KB | https://www.abhinavinst.com/assets/AITM%20Learn%20_%20Earn%20English%20GR-CQg1g0RW.pdf |
+| DIC Recommendation Letter | PDF • 5.3 MB | https://www.abhinavinst.com/assets/Directorate%20of%20Industries%20to%20DIC%20-%20DY%20Diretor%20Recommendation%20(3)-DhdC0Sof.pdf |
+| Training Partner Certificate | JPEG • 185 KB | https://www.abhinavinst.com/assets/TP%20certificate.jpg-BHXx-AdT.jpeg |
+
+### 7.11 Conflicts to flag in the admin dashboard ("Needs verification" card, do not resolve automatically)
+- ISO: the old site header says "ISO 9001-2008", the About text says "ISO 9001:2015".
+- Reach: "Pan-India Presence in 15+ States" vs. map text "3+ states" (Maharashtra, Gujarat, Delhi NCR).
+- Numbers: Home "1,50,000+ Trained Candidates" vs. About map "29,300+" vs. brand book "1,00,000+ lives".
+- Industry vertical totals (≈85,000) do not match the other totals.
+- Events are dated March 2024 (outdated).
+- Brand voice: the old copy uses "world-class", "incredible" and exclamation marks, which the guidelines ban.
+
+---
+
+## 8. DELIVERABLE
+
+Generate the complete working app: all 7 public pages, detail pages, the `/admin` panel with code 36783678, the content store with Firebase + localStorage fallback, seed data, all animations and mouse effects, fully responsive. Also include a short README explaining: how to add Firebase keys, how to log in to /admin, how to upload images/gallery/news, and how to deploy (Firebase Hosting or Vercel, with SPA rewrite so `/admin` and other routes work on refresh).
